@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: nodejs-app
-          image: nodejs-app:v1
+          image: devopshint/node-app:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
