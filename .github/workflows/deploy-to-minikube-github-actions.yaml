@@ -31,5 +31,20 @@ jobs:
 
     - name: Test service URLs
       run: |
+          echo "Checking Pods:"
+          kubectl get pods -o wide
+
+          echo "Checking Deployment:"
+          kubectl get deployment nodejs-app
+
+          echo "Describing Pods:"
+          kubectl describe pods -l app=nodejs-app
+
+          echo "Checking application logs:"
+          kubectl logs -l app=nodejs-app --all-containers=true || true
+
+          echo "Checking services:"
+          kubectl get services
+
           minikube service list
           minikube service nodejs-app --url
